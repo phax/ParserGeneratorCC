@@ -73,7 +73,7 @@ public class OutputHelper
       // Has not yet been created, so it must be up to date.
       try
       {
-        final String sMajorVersion = PGVersion.VERSION_NUMBER.replaceAll ("[^0-9.]+.*", "");
+        final String sMajorVersion = PGVersion.BUILD_VERSION.replaceAll ("[^0-9.]+.*", "");
         return Double.parseDouble (sMajorVersion);
       }
       catch (final NumberFormatException e)

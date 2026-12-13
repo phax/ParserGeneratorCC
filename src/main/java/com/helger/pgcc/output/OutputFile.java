@@ -309,7 +309,7 @@ public class OutputFile implements AutoCloseable
       m_aPW = new TrapClosePrintWriter (m_aDos, Options.getOutputEncoding ());
 
       // Write the headers....
-      final String sVersion = m_sCompatibleVersion == null ? PGVersion.VERSION_NUMBER : m_sCompatibleVersion;
+      final String sVersion = m_sCompatibleVersion == null ? PGVersion.BUILD_VERSION : m_sCompatibleVersion;
       m_aPW.println ("/* " +
                      JavaCCGlobals.getIdString (m_sToolName, m_aFile.getName ()) +
                      " Version " +

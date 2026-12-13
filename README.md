@@ -196,6 +196,11 @@ deprecated.
 
 # News and noteworthy
 
+v3.0.1 - work in progress
+* Requires at least ph-commons 12.9.2
+* Added the public constants `PGVersion.BUILD_VERSION` and `PGVersion.BUILD_TIMESTAMP`. The constant `PGVersion.VERSION_NUMBER` is deprecated for removal
+* `PGVersion` now reads the version via `BuildVersionInfo` from ph-commons 12.9.2
+
 v3.0.0 - 2026-09-09
 * **Breaking API change** `Container` is generic - `Container <T>` with a typed `getMember ()` and `setMember (T)` instead of `Object`.
   The grammar passes it as an out parameter through nine productions; they are typed `Container<Expansion>` for the BNF and regular expression chain and `Container<ICCCharacter>` for the character descriptors, which are an unrelated hierarchy.

@@ -152,7 +152,7 @@ public final class JavaCCGlobals
   {
     PGPrinter.info (CPG.APP_NAME +
                     " Version " +
-                    PGVersion.VERSION_NUMBER +
+                    PGVersion.BUILD_VERSION +
                     " (" +
                     sFullName +
                     (StringHelper.isNotEmpty (sVer) ? " Version " + sVer : "") +

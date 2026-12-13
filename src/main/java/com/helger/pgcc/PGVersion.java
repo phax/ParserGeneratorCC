@@ -34,10 +34,8 @@
 package com.helger.pgcc;
 
 import com.helger.base.exception.InitializationException;
-import com.helger.base.rt.NonBlockingProperties;
-import com.helger.base.rt.PropertiesHelper;
 import com.helger.base.string.StringHelper;
-import com.helger.io.resource.ClassPathResource;
+import com.helger.base.version.BuildVersionInfo;
 
 /**
  * Supply the version number.
@@ -59,21 +57,37 @@ public final class PGVersion
 
   /** e.g. 1.0 */
   public static final String MAJOR_DOT_MINOR;
-  /** e.g. 1.0.0-SNAPSHOT */
+  /**
+   * e.g. 1.0.0-SNAPSHOT
+   *
+   * @deprecated Use {@link #BUILD_VERSION} instead
+   */
+  @Deprecated (forRemoval = true, since = "3.0.1")
   public static final String VERSION_NUMBER;
+
+  /**
+   * The full version number of this generator as read from the properties file, e.g.
+   * 1.0.0-SNAPSHOT
+   *
+   * @since 3.0.1
+   */
+  public static final String BUILD_VERSION;
+  /**
+   * The build timestamp of this generator as read from the properties file.
+   *
+   * @since 3.0.1
+   */
+  public static final String BUILD_TIMESTAMP;
 
   static
   {
-    String sProjectVersion = null;
-    final NonBlockingProperties p = PropertiesHelper.loadProperties (ClassPathResource.getInputStream ("/pgcc-version.properties",
-                                                                                                       PGVersion.class.getClassLoader ()));
-    if (p != null)
-      sProjectVersion = p.get ("version");
-    if (sProjectVersion == null)
-    {
-      sProjectVersion = "undefined";
+    final BuildVersionInfo aInfo = BuildVersionInfo.readFromClassPath (PGVersion.class, "pgcc-version.properties");
+    final String sProjectVersion = aInfo.getVersion ();
+    final String sProjectTimestamp = aInfo.getTimestamp ();
+    if (BuildVersionInfo.UNDEFINED.equals (sProjectVersion))
       throw new InitializationException ("Failed to load " + CPG.APP_NAME + " version number");
-    }
+    if (BuildVersionInfo.UNDEFINED.equals (sProjectTimestamp))
+      throw new InitializationException ("Failed to load " + CPG.APP_NAME + " build timestamp");
 
     final String [] aParts = StringHelper.getExplodedArray ('.', sProjectVersion, 3);
 
@@ -82,6 +96,8 @@ public final class PGVersion
     PATCH_VERSION = aParts.length > 2 ? aParts[2] : "";
     MAJOR_DOT_MINOR = MAJOR_VERSION + "." + MINOR_VERSION;
     VERSION_NUMBER = MAJOR_VERSION + "." + MINOR_VERSION + "." + PATCH_VERSION;
+    BUILD_VERSION = sProjectVersion;
+    BUILD_TIMESTAMP = sProjectTimestamp;
   }
 
   private PGVersion ()
